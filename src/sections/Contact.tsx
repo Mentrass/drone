@@ -1,15 +1,62 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import FadeIn from '../components/FadeIn';
+import { MailIcon, PhoneIcon, PinIcon } from '../components/icons';
+
+const CONTACT_EMAIL = 'hello@skyrushstudios.ca';
+const PHONE_DISPLAY = '+1 (250) 466-2028';
+const PHONE_TEL = '+12504662028';
+
+const projectTypes = [
+  'Local Reel — 48h starter',
+  'Tourism Essentials',
+  'Premium Destination',
+  'Mapping & Real Estate',
+  'Aerial Event Coverage',
+  'Monthly Retainer',
+  'Not sure yet — free sample reel',
+];
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    projectType: projectTypes[0],
+    date: '',
+    message: '',
+  });
 
+  const set = (k: keyof typeof form) => (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => setForm(f => ({ ...f, [k]: e.target.value }));
+
+  // No backend on this static site: the booking is handed to the visitor's
+  // mail client, pre-filled with every field, addressed to the studio.
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const subject = `Booking request — ${form.projectType}${form.date ? ` · ${form.date}` : ''}`;
+    const body = [
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      form.phone && `Phone: ${form.phone}`,
+      `Package: ${form.projectType}`,
+      form.date && `Tentative date: ${form.date}`,
+      '',
+      form.message,
+    ].filter(l => l !== undefined && l !== '').join('\n');
+
+    window.location.href =
+      `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
     setSent(true);
     setTimeout(() => setSent(false), 4000);
   };
+
+  const inputClass =
+    'w-full px-4 py-3 bg-midnight border border-electric/15 rounded-xl text-cloud text-sm placeholder:text-fog/50 focus:outline-none focus:border-amber transition-colors duration-300';
+  const labelClass = 'block font-mono text-xs text-fog uppercase tracking-widest mb-2';
 
   return (
     <section id="contact" className="py-28 bg-deepsky">
@@ -24,76 +71,74 @@ export default function Contact() {
               Your next flight<br />starts here
             </h2>
             <p className="text-fog mb-8 leading-relaxed">
-              Tell us what you have in mind. We reply in under 24 hours with a clear quote.
+              Tell us what you have in mind — or call and book directly. We reply in under 24 hours with a clear quote.
             </p>
 
-            {[
-              { icon: '✉', text: 'hello@skyrushstudios.ca' },
-              { icon: '☎', text: '+1 (250) 555-RUSH' },
-              { icon: '📍', text: 'Cowichan Valley · Vancouver Island' },
-            ].map(r => (
-              <div key={r.text} className="flex items-center gap-4 mb-5 font-mono text-sm text-fog">
-                <div className="w-10 h-10 rounded-xl card-glass flex items-center justify-center text-amber flex-shrink-0">
-                  {r.icon}
-                </div>
-                {r.text}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-4 mb-5 font-mono text-sm text-fog hover:text-amber transition-colors duration-300 group">
+              <div className="w-10 h-10 rounded-xl card-glass flex items-center justify-center text-amber flex-shrink-0">
+                <MailIcon />
               </div>
-            ))}
-
-            <div className="flex gap-3.5 mt-8">
-              {['◎', '♪', '▶'].map((ic, i) => (
-                <a key={i} href="#" className="w-11 h-11 rounded-full border border-electric/15 flex items-center justify-center text-fog hover:border-amber hover:text-amber hover:-translate-y-1 transition-all duration-300">
-                  {ic}
-                </a>
-              ))}
+              {CONTACT_EMAIL}
+            </a>
+            <a href={`tel:${PHONE_TEL}`} className="flex items-center gap-4 mb-5 font-mono text-sm text-fog hover:text-amber transition-colors duration-300">
+              <div className="w-10 h-10 rounded-xl card-glass flex items-center justify-center text-amber flex-shrink-0">
+                <PhoneIcon />
+              </div>
+              {PHONE_DISPLAY}
+            </a>
+            <div className="flex items-center gap-4 mb-5 font-mono text-sm text-fog">
+              <div className="w-10 h-10 rounded-xl card-glass flex items-center justify-center text-amber flex-shrink-0">
+                <PinIcon />
+              </div>
+              Cowichan Valley · Vancouver Island
             </div>
           </FadeIn>
 
           {/* Form */}
           <FadeIn direction="right" delay={0.1}>
             <form onSubmit={handleSubmit} className="card-glass rounded-2xl p-9 space-y-5">
-              {[
-                { label: 'Name', type: 'text', placeholder: 'Your name' },
-                { label: 'Email', type: 'email', placeholder: 'your@email.com' },
-              ].map(f => (
-                <div key={f.label}>
-                  <label className="block font-mono text-xs text-fog uppercase tracking-widest mb-2">{f.label}</label>
-                  <input
-                    type={f.type}
-                    required
-                    placeholder={f.placeholder}
-                    className="w-full px-4 py-3 bg-midnight border border-electric/15 rounded-xl text-cloud text-sm placeholder:text-fog/50 focus:outline-none focus:border-amber transition-colors duration-300"
-                  />
+              <div>
+                <label className={labelClass}>Name</label>
+                <input type="text" required placeholder="Your name" value={form.name} onChange={set('name')} className={inputClass} />
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label className={labelClass}>Email</label>
+                  <input type="email" required placeholder="your@email.com" value={form.email} onChange={set('email')} className={inputClass} />
                 </div>
-              ))}
+                <div>
+                  <label className={labelClass}>Phone (optional)</label>
+                  <input type="tel" placeholder="(250) 000-0000" value={form.phone} onChange={set('phone')} className={inputClass} />
+                </div>
+              </div>
 
               <div>
-                <label className="block font-mono text-xs text-fog uppercase tracking-widest mb-2">Project type</label>
-                <select className="w-full px-4 py-3 bg-midnight border border-electric/15 rounded-xl text-cloud text-sm focus:outline-none focus:border-amber transition-colors duration-300">
-                  <option>Local Reel — 48h starter</option>
-                  <option>Tourism Essentials</option>
-                  <option>Premium Destination</option>
-                  <option>Mapping &amp; Real Estate</option>
-                  <option>Aerial Event Coverage</option>
-                  <option>Monthly Retainer</option>
-                  <option>Not sure yet — free sample reel</option>
+                <label className={labelClass}>Project type</label>
+                <select value={form.projectType} onChange={set('projectType')} className={inputClass}>
+                  {projectTypes.map(p => <option key={p}>{p}</option>)}
                 </select>
               </div>
 
               <div>
-                <label className="block font-mono text-xs text-fog uppercase tracking-widest mb-2">Tentative date</label>
+                <label className={labelClass}>Tentative date</label>
                 <input
                   type="date"
-                  className="w-full px-4 py-3 bg-midnight border border-electric/15 rounded-xl text-cloud text-sm focus:outline-none focus:border-amber transition-colors duration-300"
+                  min={new Date().toISOString().split('T')[0]}
+                  value={form.date}
+                  onChange={set('date')}
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label className="block font-mono text-xs text-fog uppercase tracking-widest mb-2">Tell us more</label>
+                <label className={labelClass}>Tell us more</label>
                 <textarea
                   rows={3}
                   placeholder="Location, idea, what you picture..."
-                  className="w-full px-4 py-3 bg-midnight border border-electric/15 rounded-xl text-cloud text-sm placeholder:text-fog/50 focus:outline-none focus:border-amber transition-colors duration-300 resize-none"
+                  value={form.message}
+                  onChange={set('message')}
+                  className={`${inputClass} resize-none`}
                 />
               </div>
 
@@ -106,8 +151,11 @@ export default function Contact() {
                     : 'bg-amber text-midnight hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(245,158,11,.35)]'
                 }`}
               >
-                {sent ? "Received! We'll be in touch ✓" : 'Request a quote'}
+                {sent ? "Opening your mail app — booking drafted ✓" : 'Book your flight'}
               </motion.button>
+              <p className="font-mono text-[0.68rem] text-fog/70 text-center leading-relaxed">
+                Sends a pre-filled booking email from your mail app. Prefer to talk? Call {PHONE_DISPLAY}.
+              </p>
             </form>
           </FadeIn>
         </div>

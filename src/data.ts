@@ -1,10 +1,10 @@
 export const services = [
-  { num: '01', icon: '📱', title: 'Local Reel', desc: 'One 30-45s vertical reel + 5 edited aerial photos. The perfect starting point for cafes, B&Bs, and local shops.', tag: '→ Delivered in 48h' },
-  { num: '02', icon: '🍷', title: 'Tourism Essentials', desc: '60-90s cinematic video + 3 reels + 10 photos at 50MP. Ideal for wineries, tour operators, and destination restaurants.', tag: '→ Delivered in 5 days' },
-  { num: '03', icon: '🏔️', title: 'Premium Destination', desc: 'Full day, 4-6 locations, narrated 2-3 min video + full social pack + web/ads licence. For resorts, lodges, and DMOs.', tag: '→ Full campaign kit' },
-  { num: '04', icon: '🗺️', title: 'Mapping & Real Estate', desc: 'Georeferenced orthophoto (GeoTIFF) + 3D model (OBJ/LAZ) + 90s property video. For realtors and developers.', tag: '→ Fast 48h turnaround' },
-  { num: '05', icon: '🎉', title: 'Aerial Event', desc: 'Event coverage for weddings, races, and festivals: 3-min highlight + photos + reels.', tag: '→ Multi-angle coverage' },
-  { num: '06', icon: '🔁', title: 'Monthly Retainer', desc: '1 session/month + 4 reels/month + seasonal photo bank. Turn sporadic marketing into a predictable content stream.', tag: '→ Wineries & Resorts' },
+  { num: '01', icon: 'reel', title: 'Local Reel', desc: 'One 30-45s vertical reel + 5 edited aerial photos. The perfect starting point for cafes, B&Bs, and local shops.', tag: '→ Delivered in 48h' },
+  { num: '02', icon: 'tourism', title: 'Tourism Essentials', desc: '60-90s cinematic video + 3 reels + 10 photos at 50MP. Ideal for wineries, tour operators, and destination restaurants.', tag: '→ Delivered in 5 days' },
+  { num: '03', icon: 'destination', title: 'Premium Destination', desc: 'Full day, 4-6 locations, narrated 2-3 min video + full social pack + web/ads licence. For resorts, lodges, and DMOs.', tag: '→ Full campaign kit' },
+  { num: '04', icon: 'mapping', title: 'Mapping & Real Estate', desc: 'Georeferenced orthophoto (GeoTIFF) + 3D model (OBJ/LAZ) + 90s property video. For realtors and developers.', tag: '→ Fast 48h turnaround' },
+  { num: '05', icon: 'event', title: 'Aerial Event', desc: 'Event coverage for weddings, races, and festivals: 3-min highlight + photos + reels.', tag: '→ Multi-angle coverage' },
+  { num: '06', icon: 'retainer', title: 'Monthly Retainer', desc: '1 session/month + 4 reels/month + seasonal photo bank. Turn sporadic marketing into a predictable content stream.', tag: '→ Wineries & Resorts' },
 ];
 
 export const stats = [

@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import FadeIn from '../components/FadeIn';
+import { serviceIcons } from '../components/icons';
 import { services } from '../data';
 
 function ServiceCard({ s, index }: { s: typeof services[0]; index: number }) {
@@ -41,8 +42,8 @@ function ServiceCard({ s, index }: { s: typeof services[0]; index: number }) {
         style={{ background: 'radial-gradient(circle at 70% 30%, rgba(245,158,11,.14), transparent 55%)' }}
       />
       <span className="absolute top-6 right-7 font-mono text-xs text-fog/50">{s.num}</span>
-      <div className="w-13 h-13 rounded-xl flex items-center justify-center text-2xl mb-6 bg-gradient-to-br from-amber/15 to-electric/10 border border-electric/12">
-        {s.icon}
+      <div className="w-13 h-13 rounded-xl flex items-center justify-center mb-6 bg-gradient-to-br from-amber/15 to-electric/10 border border-electric/12 text-amber group-hover:text-electric transition-colors duration-400">
+        {serviceIcons[s.icon]({ className: 'w-6 h-6' })}
       </div>
       <h3 className="font-display text-xl font-semibold mb-3">{s.title}</h3>
       <p className="text-fog text-sm leading-relaxed">{s.desc}</p>
