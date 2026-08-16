@@ -6,6 +6,7 @@ const links = [
   { href: '#process', label: 'Process' },
   { href: '#work', label: 'Work' },
   { href: '#stories', label: 'Clients' },
+  { href: '#packages', label: 'Pricing' },
   { href: '#tech', label: 'Gear' },
 ];
 

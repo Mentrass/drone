@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 import FadeIn from '../components/FadeIn';
 import { workItems, type WorkItem } from '../data';
 
@@ -64,8 +64,7 @@ function Lightbox({ item, onClose }: { item: WorkItem; onClose: () => void }) {
   );
 }
 
-export default function Work() {
-  const [filter, setFilter] = useState<Filter>('all');
+export default function Work() {  const [filter, setFilter] = useState<Filter>('all');
   const [selected, setSelected] = useState<WorkItem | null>(null);
 
   const visible = workItems.filter(w => filter === 'all' || w.cat === filter);

@@ -1,5 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
+import Magnetic from '../components/Magnetic';
+
+const HeroDroneScene = lazy(() => import('../components/three/HeroDroneScene'));
 
 function StarCanvas() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -77,6 +80,13 @@ export default function Hero() {
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-1/2 pointer-events-none"
         style={{ background: 'radial-gradient(ellipse at center, rgba(245,158,11,.18), transparent 65%)' }} />
 
+      {/* 3D drone layer (lazy-loaded, transparent background) */}
+      <div className="absolute inset-0 pointer-events-none">
+        <Suspense fallback={null}>
+          <HeroDroneScene />
+        </Suspense>
+      </div>
+
       {/* Content */}
       <div className="relative z-10 px-6 max-w-[940px]">
         <motion.div
@@ -86,7 +96,7 @@ export default function Hero() {
           className="inline-flex items-center gap-2.5 font-mono text-electric text-xs tracking-[0.25em] uppercase mb-7"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-green-400 shadow-[0_0_10px_#22c55e] animate-blink" />
-          Vancouver Island · Gulf Islands · BC
+          Cowichan Valley · Vancouver Island · BC
         </motion.div>
 
         <h1 className="font-display font-bold text-[clamp(2.6rem,7.4vw,5.8rem)] leading-[1.02] mb-7 overflow-hidden">
@@ -115,7 +125,7 @@ export default function Hero() {
           transition={{ delay: 0.9, duration: 0.7 }}
           className="text-fog text-[clamp(1rem,2vw,1.2rem)] max-w-xl mx-auto mb-10"
         >
-          Cinematic aerial video, photogrammetry and precision mapping. We fly where others can't — over the most spectacular landscapes on the island.
+          Cinematic aerial video, photogrammetry and precision mapping. We elevate wineries, lodges, and real estate across the island.
         </motion.p>
 
         <motion.div
@@ -124,18 +134,22 @@ export default function Hero() {
           transition={{ delay: 1.1, duration: 0.6 }}
           className="flex gap-4 justify-center flex-wrap"
         >
-          <button
-            onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
-            className="bg-amber text-midnight font-semibold px-8 py-4 rounded-full hover:-translate-y-1 hover:shadow-[0_14px_40px_rgba(245,158,11,.35)] transition-all duration-300"
-          >
-            See our work
-          </button>
-          <button
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            className="bg-transparent text-cloud border border-white/20 font-semibold px-8 py-4 rounded-full hover:border-electric hover:text-electric transition-all duration-300"
-          >
-            Request a quote
-          </button>
+          <Magnetic>
+            <button
+              onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
+              className="bg-amber text-midnight font-semibold px-8 py-4 rounded-full hover:-translate-y-1 hover:shadow-[0_14px_40px_rgba(245,158,11,.35)] transition-all duration-300"
+            >
+              See our work
+            </button>
+          </Magnetic>
+          <Magnetic>
+            <button
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+              className="bg-transparent text-cloud border border-white/20 font-semibold px-8 py-4 rounded-full hover:border-electric hover:text-electric transition-all duration-300"
+            >
+              Request a quote
+            </button>
+          </Magnetic>
         </motion.div>
       </div>
 

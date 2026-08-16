@@ -1,18 +1,28 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import FadeIn from '../components/FadeIn';
 import { services } from '../data';
 
 function ServiceCard({ s, index }: { s: typeof services[0]; index: number }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const reducedMotion = useReducedMotion();
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const rotateX = useSpring(rx, { stiffness: 180, damping: 20 });
+  const rotateY = useSpring(ry, { stiffness: 180, damping: 20 });
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (reducedMotion) return;
     const r = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width;
     const py = (e.clientY - r.top) / r.height;
-    setTilt({ x: (py - 0.5) * -8, y: (px - 0.5) * 8 });
+    rx.set((py - 0.5) * -6);
+    ry.set((px - 0.5) * 6);
+  };
+
+  const handleLeave = () => {
+    rx.set(0);
+    ry.set(0);
   };
 
   return (
@@ -22,9 +32,9 @@ function ServiceCard({ s, index }: { s: typeof services[0]; index: number }) {
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: index * 0.08 }}
       onMouseMove={handleMove}
-      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-      style={{ transform: `perspective(800px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
-      className="group card-glass rounded-2xl p-8 relative overflow-hidden hover:border-amber/40 hover:shadow-[0_22px_50px_rgba(0,0,0,.4)] transition-all duration-400"
+      onMouseLeave={handleLeave}
+      style={{ transformPerspective: 800, rotateX, rotateY }}
+      className="group card-glass card-glow rounded-2xl p-8 relative overflow-hidden hover:shadow-[0_22px_50px_rgba(0,0,0,.4)] transition-all duration-400"
     >
       <div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none"

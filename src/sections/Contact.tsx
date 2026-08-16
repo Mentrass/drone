@@ -70,12 +70,13 @@ export default function Contact() {
               <div>
                 <label className="block font-mono text-xs text-fog uppercase tracking-widest mb-2">Project type</label>
                 <select className="w-full px-4 py-3 bg-midnight border border-electric/15 rounded-xl text-cloud text-sm focus:outline-none focus:border-amber transition-colors duration-300">
-                  <option>Event / Wedding</option>
-                  <option>Graduation</option>
-                  <option>Extreme sports</option>
-                  <option>Tourism / Destination</option>
-                  <option>Mapping / Real estate</option>
-                  <option>Digital production</option>
+                  <option>Local Reel — 48h starter</option>
+                  <option>Tourism Essentials</option>
+                  <option>Premium Destination</option>
+                  <option>Mapping &amp; Real Estate</option>
+                  <option>Aerial Event Coverage</option>
+                  <option>Monthly Retainer</option>
+                  <option>Not sure yet — free sample reel</option>
                 </select>
               </div>
 
