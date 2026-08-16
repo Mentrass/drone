@@ -1,7 +1,70 @@
+import { useState } from 'react';
 import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import FadeIn from '../components/FadeIn';
 import { packages, type Package } from '../data';
+
+function BookButton({ p }: { p: Package }) {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+  const [promo, setPromo] = useState('');
+
+  const promoApplied = p.id === 'local-reel' && promo.trim().toUpperCase() === 'VANFEST';
+  const deposit = promoApplied ? 25 : p.deposit;
+
+  const handleBook = async () => {
+    setLoading(true);
+    setError(false);
+    try {
+      const res = await fetch('/api/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ packageId: p.id, promoCode: promo.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.url) throw new Error(data.error ?? 'Checkout failed');
+      window.location.href = data.url;
+    } catch {
+      setError(true);
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="mb-4">
+      {p.id === 'local-reel' && (
+        <input
+          type="text"
+          value={promo}
+          onChange={e => setPromo(e.target.value)}
+          placeholder="Promo code"
+          className="w-full mb-2 font-mono text-sm rounded-xl px-4 py-2.5 bg-midnight/60 border border-electric/25 text-cloud placeholder:text-fog/50 focus:outline-none focus:border-amber/60 transition-colors"
+        />
+      )}
+      <button
+        onClick={handleBook}
+        disabled={loading}
+        className={`w-full font-mono text-sm font-semibold tracking-wide rounded-xl px-5 py-3 transition-all duration-300 disabled:opacity-60 disabled:cursor-wait ${
+          p.popular
+            ? 'bg-amber text-midnight hover:bg-cloud'
+            : 'border border-electric/50 text-electric hover:bg-electric hover:text-midnight'
+        }`}
+      >
+        {loading ? 'Redirecting to checkout…' : `Book now — $${deposit} CAD deposit`}
+      </button>
+      {promoApplied && (
+        <p className="mt-2 font-mono text-[0.7rem] text-amber/90">
+          VANFEST promo applied — event price.
+        </p>
+      )}
+      {error && (
+        <p className="mt-2 font-mono text-[0.7rem] text-amber/90">
+          Payment unavailable right now — use the contact form below instead.
+        </p>
+      )}
+    </div>
+  );
+}
 
 function PackageCard({ p, index }: { p: Package; index: number }) {
   const reducedMotion = useReducedMotion();
@@ -86,6 +149,7 @@ function PackageCard({ p, index }: { p: Package; index: number }) {
         </ul>
 
         <div className="mt-auto">
+          <BookButton p={p} />
           <button
             onClick={scrollToContact}
             className={`font-mono text-sm transition-colors duration-300 ${

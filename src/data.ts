@@ -62,6 +62,7 @@ export const techSpecs = [
 export const deliverables = ['MP4 4K', 'GeoTIFF', 'OBJ 3D', 'LAZ cloud', 'JPG 50MP', 'Reels / Shorts'];
 
 export type Package = {
+  id: string;
   name: string;
   contents: string[];
   delivery: string;
@@ -69,53 +70,67 @@ export type Package = {
   priceNote?: string;
   client: string;
   popular?: boolean;
+  /** Booking deposit in CAD — must match the server-side catalog in api/create-checkout-session.ts */
+  deposit: number;
 };
 
 export const packages: Package[] = [
   {
+    id: 'local-reel',
     name: 'Local Reel',
     contents: ['One 30–45s vertical reel', '5 edited aerial photos', 'Single 30-min flight'],
     delivery: '48H DELIVERY',
     price: '$450–650',
     client: 'Café, B&B, shop — first trial',
+    deposit: 100,
   },
   {
+    id: 'tourism-essentials',
     name: 'Tourism Essentials',
     contents: ['60–90s video with colour grade', '3 vertical reels', '10 photos at 50MP'],
     delivery: '5-DAY DELIVERY',
     price: '$1,200–1,800',
     client: 'Winery, tour operator, destination restaurant',
     popular: true,
+    deposit: 200,
   },
   {
+    id: 'premium-destination',
     name: 'Premium Destination',
     contents: ['Full day · 4–6 locations', 'Narrated 2–3 min video', 'Full social pack + web/ads licence'],
     delivery: '7-DAY DELIVERY',
     price: '$2,800–4,500',
     client: 'Resort, lodge, hotel, DMO, developer',
+    deposit: 500,
   },
   {
+    id: 'mapping-real-estate',
     name: 'Mapping & Real Estate',
     contents: ['Georeferenced orthophoto (GeoTIFF)', '3D model (OBJ/LAZ)', '90s property video'],
     delivery: '48–72H DELIVERY',
     price: '$900–2,500',
     priceNote: 'by acreage',
     client: 'Realtors, developers, landowners',
+    deposit: 200,
   },
   {
+    id: 'aerial-event',
     name: 'Aerial Event Coverage',
     contents: ['Wedding, race or festival', '3-min highlight + photos', 'Social reels included'],
     delivery: '5-DAY DELIVERY',
     price: '$1,500–3,500',
     client: 'Weddings, races, festivals, municipalities',
+    deposit: 300,
   },
   {
+    id: 'monthly-retainer',
     name: 'Monthly Retainer',
     contents: ['1 flight session / month', '4 reels / month', 'Seasonal photo bank · 6–12 mo contract'],
     delivery: 'MONTHLY',
     price: '$800–1,500',
     priceNote: '/mo',
     client: 'Anchor clients: wineries, resorts, DMOs',
+    deposit: 800,
   },
 ];
 
