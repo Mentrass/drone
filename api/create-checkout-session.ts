@@ -38,6 +38,7 @@ export default async function handler(req: any, res: any) {
   try {
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
+      locale: 'en',
       line_items: [
         {
           price_data: {

@@ -29,9 +29,12 @@ export type WorkItem = {
   desc: string;
   specs: { k: string; v: string }[];
   big?: boolean;
+  /** YouTube video ID — shows the real thumbnail in the grid and embeds the player in the lightbox */
+  youtubeId?: string;
 };
 
 export const workItems: WorkItem[] = [
+  { cat: 'tourism', title: 'Duncan — City & Architecture', catLabel: 'City Special · Duncan', grad: 'linear-gradient(135deg,#0d1f3c,#f59e0b)', desc: 'A city special over Duncan: heritage architecture, streets and rooftops from the air, cut as a showcase of the Cowichan Valley\'s hub.', youtubeId: 'wV_iVH8d0Qk', specs: [{ k: 'Location', v: 'Duncan, BC' }, { k: 'Focus', v: 'City + Architecture' }, { k: 'Output', v: 'Showcase film' }, { k: 'Platform', v: 'YouTube' }], big: true },
   { cat: 'tourism', title: 'Cowichan Bay Golden Hour', catLabel: 'Tourism · Cowichan', grad: 'linear-gradient(135deg,#1e3a5f,#f59e0b)', desc: 'A stunning sunset aerial showcasing the maritime village and floating homes. 20-second reel that drove 10x more reach.', specs: [{ k: 'Location', v: 'Cowichan Bay' }, { k: 'Output', v: 'Reels + Photos' }, { k: 'Edit', v: 'Cinematic' }, { k: 'Delivery', v: '48 hours' }], big: true },
   { cat: 'tourism', title: 'Estate Vineyard Tour', catLabel: 'Winery · Cobble Hill', grad: 'linear-gradient(135deg,#4c0519,#9f1239)', desc: 'Sweeping drone shots over rolling vines, highlighting the tasting room and landscape. Used for their spring marketing campaign.', specs: [{ k: 'Session', v: 'Half Day' }, { k: 'Locations', v: 'Vineyard + Tasting' }, { k: 'Output', v: '90s Video' }, { k: 'Reach', v: 'Targeted Ads' }] },
   { cat: 'map', title: '4 ha Survey 3D', catLabel: 'Mapping · Nanaimo', grad: 'linear-gradient(135deg,#1a3a5c,#0ea5e9)', desc: 'Orthophotos and a georeferenced 3D model of a four-hectare property for investors. Delivered in 48 hours.', specs: [{ k: 'Flights', v: '2 × 45min' }, { k: 'Output', v: 'GeoTIFF + OBJ' }, { k: 'Video', v: '90s' }, { k: 'Delivery', v: '48h' }] },

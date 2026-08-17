@@ -32,11 +32,22 @@ function Lightbox({ item, onClose }: { item: WorkItem; onClose: () => void }) {
       >
         {/* Stage */}
         <div className="relative aspect-video" style={{ background: item.grad }}>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-20 h-20 rounded-full bg-amber/95 flex items-center justify-center shadow-[0_0_50px_rgba(245,158,11,.5)]">
-              <span style={{ borderLeft: '20px solid #0A0E1A', borderTop: '13px solid transparent', borderBottom: '13px solid transparent', marginLeft: '4px', display: 'inline-block' }} />
+          {item.youtubeId ? (
+            <iframe
+              className="absolute inset-0 w-full h-full"
+              src={`https://www.youtube.com/embed/${item.youtubeId}?autoplay=1&rel=0`}
+              title={item.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="w-20 h-20 rounded-full bg-amber/95 flex items-center justify-center shadow-[0_0_50px_rgba(245,158,11,.5)]">
+                <span style={{ borderLeft: '20px solid #0A0E1A', borderTop: '13px solid transparent', borderBottom: '13px solid transparent', marginLeft: '4px', display: 'inline-block' }} />
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Info */}
@@ -114,6 +125,14 @@ export default function Work() {  const [filter, setFilter] = useState<Filter>('
                 style={{ background: item.grad }}
                 onClick={() => setSelected(item)}
               >
+                {item.youtubeId && (
+                  <img
+                    src={`https://i.ytimg.com/vi/${item.youtubeId}/hqdefault.jpg`}
+                    alt={item.title}
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-transparent to-transparent" />
 
                 {/* Play button */}
